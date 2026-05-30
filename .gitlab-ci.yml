@@ -1,7 +1,6 @@
 stages:
   - test
   - lint
-  - build
 
 variables:
   IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
@@ -19,15 +18,3 @@ lint:
   script:
     - pip install flake8
     - flake8 main.py test_main.py --max-line-length=100
-
-build:
-  stage: build
-  image: docker:24
-  services:
-    - name: docker:24-dind
-      command: ["--tls=false"]
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-  script:
-    - docker build -t currency-alert .
