@@ -30,6 +30,10 @@ docker build -t currency-alert .
 docker run --env-file .env currency-alert
 ```
 
+## Скриншот пайплайна
+
+![GitLab CI Pipeline](docs/pipeline.png)
+
 ## Переменные окружения
 
 | Переменная | Описание |
