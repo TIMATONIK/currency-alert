@@ -1,6 +1,3 @@
-import json
-import os
-import pytest
 from unittest.mock import patch, MagicMock
 
 from main import check_alert, save_rates, load_last_rates, get_rates
